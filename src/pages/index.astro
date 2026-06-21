@@ -6,11 +6,24 @@ const services = getAllServices();
 ---
 
 <Main title="Home">
-  <h1>Astro SaaS</h1>
-  <h2>Our Services</h2>
-  <ul>
-    {services.map((service) => (
-      <li><a href={`/${service.slug}`}>{service.title}</a></li>
-    ))}
-  </ul>
+  <section class="hero hero--centered">
+    <h1 class="hero__title">Astro SaaS</h1>
+    <p class="hero__subtitle">
+      We build websites, online stores, and provide ongoing support
+      to help your business grow online.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Our Services</h2>
+    <div class="service-links">
+      {services.map((service) => (
+        <a href={`/${service.slug}`} class="card card--service">
+          <h3 class="card__title">{service.title}</h3>
+          <p class="card__desc">{service.description}</p>
+          <span class="text-muted">{service.tiers.length} tiers &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
 </Main>

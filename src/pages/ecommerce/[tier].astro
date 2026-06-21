@@ -15,19 +15,33 @@ const service = getEcommerceService();
 ---
 
 <Main title={`${tier.name} — ${service.title}`}>
-  <a href="/ecommerce">&larr; Back to {service.title}</a>
-  <h1>{tier.name}</h1>
-  <p>{tier.tagline}</p>
-  <p>
-    <strong>
+  <a href="/ecommerce" class="back-link">&larr; Back to {service.title}</a>
+
+  <section class="hero">
+    <h1 class="hero__title">{tier.name}</h1>
+    <p class="hero__subtitle">{tier.tagline}</p>
+  </section>
+
+  <section class="section">
+    <p class="tier-price">
       R{tier.price.toLocaleString()}
-      {tier.billingCycle !== 'once-off' ? ` / ${tier.billingCycle}` : ''}
-    </strong>
-  </p>
-  <h2>Best for</h2>
-  <p>{tier.bestFor}</p>
-  <h2>Features</h2>
-  <ul>
-    {tier.features.map((feature) => <li>{feature}</li>)}
-  </ul>
+      {tier.billingCycle !== 'once-off' ? (
+        <span class="tier-price__cycle">/ {tier.billingCycle}</span>
+      ) : null}
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Best for</h2>
+    <p class="text-large">{tier.bestFor}</p>
+  </section>
+
+  <section class="section">
+    <h2>Features</h2>
+    <ul class="feature-list">
+      {tier.features.map((feature) => (
+        <li class="feature-list__item">{feature}</li>
+      ))}
+    </ul>
+  </section>
 </Main>

@@ -1,37 +1,76 @@
 @use "../utils/" as u;
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4, h5, h6 {
   margin: 0;
-  line-height: 1.1;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
 }
 
 h1 {
-  font-size: 2.25rem; /* 36px */
-}
+  font-size: 2rem;
+  letter-spacing: -0.02em;
 
-h2 {
-}
+  @include u.respond-to("md") {
+    font-size: 2.75rem;
+  }
 
-p {
-  line-height: 1.5;
-
-  &.small {
+  @include u.respond-to("lg") {
+    font-size: 3.25rem;
   }
 }
 
-a {
-  text-decoration: none;
+h2 {
+  font-size: 1.5rem;
+
+  @include u.respond-to("md") {
+    font-size: 2rem;
+  }
 }
 
-p > a {
-  color: var(--color-text);
-  text-decoration: underline;
-  transition: color 150ms ease-in-out;
+h3 {
+  font-size: 1.25rem;
+
+  @include u.respond-to("md") {
+    font-size: 1.5rem;
+  }
+}
+
+p {
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
 
   &:hover {
     color: var(--color-accent);
+  }
+}
+
+p > a,
+.text-rich a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.text-muted {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.text-large {
+  font-size: 1.125rem;
+
+  @include u.respond-to("md") {
+    font-size: 1.25rem;
   }
 }

@@ -5,20 +5,48 @@ const { title } = Astro.props;
 
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
   </head>
   <body>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/web-design">Web Design</a>
-      <a href="/ecommerce">E-Commerce</a>
-      <a href="/maintenance">Maintenance</a>
+    <nav class="nav">
+      <div class="nav__inner">
+        <a href="/" class="nav__logo">Astro SaaS</a>
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
-    <!-- <h1>{title}</h1> -->
-    <article>
-      <slot /> <!-- your content is injected here -->
-    </article>
+    <div class="nav__backdrop"></div>
+    <ul class="nav__list">
+      <li class="nav__toggle-wrapper">
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </li>
+      <li><a href="/" class="nav__link">Home</a></li>
+      <li><a href="/web-design" class="nav__link">Web Design</a></li>
+      <li><a href="/ecommerce" class="nav__link">E-Commerce</a></li>
+      <li><a href="/maintenance" class="nav__link">Maintenance</a></li>
+    </ul>
+    <main class="container">
+      <article>
+        <slot />
+      </article>
+    </main>
+    <script>
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav__toggle") &&
+            !e.target.closest(".nav__backdrop")) return;
+        const isOpen = document.body.classList.toggle("nav--open");
+        const btn = document.querySelector(".nav__toggle");
+        if (btn) btn.setAttribute("aria-expanded", isOpen);
+      });
+    </script>
   </body>
 </html>
