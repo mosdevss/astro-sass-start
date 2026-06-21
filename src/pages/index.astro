@@ -1,7 +1,16 @@
 ---
 import Main from '../layouts/Main.astro';
+import { getAllServices } from '../data/functions';
+
+const services = getAllServices();
 ---
 
-<Main>
-<h1>Astro</h1>	
+<Main title="Home">
+  <h1>Astro SaaS</h1>
+  <h2>Our Services</h2>
+  <ul>
+    {services.map((service) => (
+      <li><a href={`/${service.slug}`}>{service.title}</a></li>
+    ))}
+  </ul>
 </Main>

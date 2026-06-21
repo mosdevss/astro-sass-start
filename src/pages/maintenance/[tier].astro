@@ -1,0 +1,33 @@
+---
+import Main from '../../layouts/Main.astro';
+import { getMaintenanceService, getTier } from '../../data/functions';
+
+export function getStaticPaths() {
+  const service = getMaintenanceService();
+  return service.tiers.map((tier) => ({
+    params: { tier: tier.slug },
+    props: { tier },
+  }));
+}
+
+const { tier } = Astro.props;
+const service = getMaintenanceService();
+---
+
+<Main title={`${tier.name} — ${service.title}`}>
+  <a href="/maintenance">&larr; Back to {service.title}</a>
+  <h1>{tier.name}</h1>
+  <p>{tier.tagline}</p>
+  <p>
+    <strong>
+      R{tier.price.toLocaleString()}
+      {tier.billingCycle !== 'once-off' ? ` / ${tier.billingCycle}` : ''}
+    </strong>
+  </p>
+  <h2>Best for</h2>
+  <p>{tier.bestFor}</p>
+  <h2>Features</h2>
+  <ul>
+    {tier.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+</Main>

@@ -1,0 +1,28 @@
+---
+import Main from '../../layouts/Main.astro';
+import { getEcommerceService } from '../../data/functions';
+
+const service = getEcommerceService();
+---
+
+<Main title={service.title}>
+  <h1>{service.title}</h1>
+  <p>{service.description}</p>
+  <h2>Why choose this?</h2>
+  <p>{service.whyChooseThis}</p>
+  <h2>Tiers</h2>
+  {service.tiers.map((tier) => (
+    <div>
+      <h3><a href={`/ecommerce/${tier.slug}`}>{tier.name}</a></h3>
+      <p>{tier.tagline}</p>
+      <p>
+        R{tier.price.toLocaleString()}
+        {tier.billingCycle !== 'once-off' ? ` / ${tier.billingCycle}` : ''}
+      </p>
+      <p>{tier.bestFor}</p>
+      <ul>
+        {tier.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+    </div>
+  ))}
+</Main>
